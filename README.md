@@ -1,35 +1,38 @@
 # AC2050 — Bài tập lớn: Đăng ký lớp học
 
-Repo chứa bộ sườn bài tập lớn AC2050 và thư mục làm bài của nhóm. Mỗi nhóm hai
-đến bốn sinh viên hoàn thiện một chương trình C11 mô phỏng đăng ký lớp học
-trong bốn tuần; tuần thứ năm, nhóm chạy chương trình đã nộp và từng thành viên
-giải thích kết quả khi giảng viên thay đổi đầu vào.
+Repo gồm `Giang-work/` chứa toàn bộ tệp gốc và `Ngonday/` là thư mục làm bài của nhóm, chứa bản sao code và dữ liệu từ bộ sườn gốc. Đề bài, phiếu nhiệm vụ theo nhóm và mẫu báo cáo nằm ở `Giang-work/documents/`.
 
-## Cấu trúc repo
+> Mã nhóm: **XX** (thay bằng mã nhóm được giao, ví dụ `09`)
+> Hàm riêng của nhóm: **`teamXX`**
 
-| Thư mục | Nội dung |
-|---|---|
-| [`Giang-work/`](Giang-work/) | Toàn bộ 42 tệp gốc: 18 tệp code/header, `data/` gồm 6 CSV, `documents/` gồm đề bài, phiếu nhiệm vụ 15 nhóm, hướng dẫn cài GCC và mẫu báo cáo |
-| [`Ngonday/`](Ngonday/) | Thư mục làm bài của nhóm: bản sao code và dữ liệu từ sườn gốc, kèm [README chi tiết](Ngonday/README.md) gồm tóm tắt đề bài, lệnh biên dịch/chạy và checklist |
+## Tóm tắt đề bài
 
-Đề bài đầy đủ: [`Giang-work/documents/ac2050_assignment.pdf`](Giang-work/documents/ac2050_assignment.pdf).
-Phiếu nhiệm vụ riêng của từng nhóm: `Giang-work/documents/team01.pdf` đến
-`team15.pdf`. Mẫu báo cáo: `Giang-work/documents/team_report_template.docx`.
+> Đây là bản tóm tắt để tra cứu nhanh, không thay thế đề gốc. Đề đầy đủ nằm ở
+> `Giang-work/documents/ac2050_assignment.pdf`; phiếu nhiệm vụ riêng của từng
+> nhóm là `team01.pdf` đến `team15.pdf` trong cùng thư mục.
 
-## Bài toán
+### Bài toán
 
-Một sinh viên xin đăng ký lớp. Nếu lớp còn chỗ, sinh viên được thêm vào danh
-sách đã đăng ký; nếu lớp đã đủ sĩ số, sinh viên vào cuối hàng chờ. Khi một
-người trong lớp hủy đăng ký, người đứng đầu hàng chờ được cấp chỗ. Nếu hoàn
-tác ngay sau đó, người vừa hủy trở lại danh sách lớp và người vừa được cấp chỗ
-trở về đầu hàng chờ. Sĩ số có thể không đổi trong quá trình này dù thành phần
-lớp đã thay đổi.
+Trong bốn tuần, mỗi nhóm hai đến bốn sinh viên hoàn thiện một chương trình C11
+mô phỏng đăng ký lớp học từ bộ sườn có sẵn. Tuần thứ năm, nhóm chạy chương
+trình đã nộp và từng thành viên giải thích kết quả khi giảng viên thay đổi đầu
+vào.
+
+Tình huống trung tâm: một sinh viên xin đăng ký lớp. Nếu lớp còn chỗ, sinh
+viên được thêm vào danh sách đã đăng ký; nếu lớp đã đủ sĩ số, sinh viên vào
+cuối hàng chờ. Khi một người trong lớp hủy đăng ký, người đứng đầu hàng chờ
+được cấp chỗ. Nếu hoàn tác ngay sau đó, người vừa hủy trở lại danh sách lớp và
+người vừa được cấp chỗ trở về đầu hàng chờ. Sĩ số có thể không đổi trong quá
+trình này dù thành phần lớp đã thay đổi.
 
 Một học phần có thể mở nhiều lớp. Mỗi lớp được nhận diện bằng bốn trường: mã
 học phần, mã lớp, học kỳ và năm. Mã học phần và mã sinh viên đều lưu dưới dạng
-chuỗi.
+chuỗi. Khi đọc code, `Record` giữ thông tin nhận diện và sức chứa của lớp,
+`Section` giữ người đang học, người đang chờ và lịch sử thay đổi có thể hoàn
+tác; mảng lớp còn được dùng để sắp xếp và tìm kiếm, cây tìm kiếm nhị phân dùng
+mã học phần làm khóa.
 
-## Việc mỗi nhóm phải làm
+### Việc mỗi nhóm phải làm
 
 Mọi nhóm cùng hoàn thiện bốn hàm chung và một hàm riêng theo mã nhóm. Chỉ được
 thay đổi thân của năm hàm này, giữ nguyên tên hàm, kiểu trả về và danh sách
@@ -43,18 +46,288 @@ tham số:
 | `traverse_inorder` | `ch08_trees_assignment.c` | Ghi các mã học phần theo thứ tự trung tự của cây |
 | `teamXX` | Theo phiếu nhóm | Nhiệm vụ riêng của nhóm, chấm theo bốn tiêu chí |
 
-Giữ nguyên `main.c`, mọi tệp `.h`, mã hỗ trợ, dữ liệu mẫu, cách gọi lệnh và
-định dạng đầu ra. Không thêm hàm phụ, tệp mã nguồn hay khai báo mới ngoài năm
-thân hàm được giao, và giữ nguyên các hàm của nhóm khác trong cùng tệp.
+Giữ nguyên `main.c`, mọi tệp `.h`, mã hỗ trợ, dữ liệu mẫu trong `data/`, cách
+gọi lệnh và định dạng đầu ra. Không thêm hàm phụ, tệp mã nguồn hay khai báo mới
+ngoài năm thân hàm được giao, và giữ nguyên các hàm của nhóm khác trong cùng
+tệp. Được đọc và chạy toàn bộ sườn, dùng các kiểu dữ liệu, hằng số và hàm hỗ
+trợ cấp sẵn theo yêu cầu của từng hàm. Muốn in tạm, đổi đầu vào hoặc sửa CSV để
+thử thì chỉ làm trên bản sao riêng.
 
-Chi tiết nhiệm vụ riêng của 15 nhóm, quy ước chỉ số và bộ đếm, minh chứng cần
-giữ, cách kiểm tra bằng tay, đóng gói nộp bài và bảng chấm điểm nằm trong
-[`Ngonday/README.md`](Ngonday/README.md).
+### Nhiệm vụ riêng theo mã nhóm
 
-## Biên dịch và chạy nhanh
+| Nhóm | Thao tác | Tệp chứa hàm |
+|---|---|---|
+| 01 | Chèn bản ghi đúng vị trí vào danh mục đã sắp, đếm số bản ghi dịch | `ch04_array_assignment.c` |
+| 02 | Tìm và tháo nút theo mã khỏi hàng chờ, cập nhật đầu, đuôi, số nút | `ch05_stack_queue_assignment.c` |
+| 03 | Nối hai hàng chờ bằng các nút hiện có, hàng nguồn thành rỗng | `ch05_stack_queue_assignment.c` |
+| 04 | Hủy một đăng ký, cấp chỗ cho người đầu hàng nếu có, báo ai được cấp chỗ | `ch05_stack_queue_assignment.c` |
+| 05 | Khôi phục trạng thái từ một bản ghi thay đổi: người đã hủy trở lại lớp, người từng được cấp chỗ về đầu hàng | `ch05_stack_queue_assignment.c` |
+| 06 | Bổ sung mã chưa có vào cuối hàng, trả vị trí và cho biết có thêm mới hay không | `ch05_stack_queue_assignment.c` |
+| 07 | Một lượt chèn ổn định theo số chỗ trống tăng dần, trả số lần dịch | `ch06_sorting_assignment.c` |
+| 08 | Một lượt chọn trong đoạn chưa sắp: đưa lớp đông nhất lên đầu đoạn, trả chỉ số trước khi đổi | `ch06_sorting_assignment.c` |
+| 09 | Ghi hai chỉ số giới hạn đoạn chứa mọi lớp của một mã học phần | `ch07_searching_assignment.c` |
+| 10 | Tìm trong đoạn ứng viên của pha nhảy, trả chỉ số trên mảng gốc và tổng số lần so sánh | `ch07_searching_assignment.c` |
+| 11 | Tìm lớp, ghi vị trí trước cập nhật, đưa bản ghi lên đầu, giữ thứ tự tương đối của phần còn lại | `ch07_searching_assignment.c` |
+| 12 | Mỗi lần gọi xử lý một yêu cầu tìm và đổi với phần tử ngay trước nếu có, tích lũy số lần đổi | `ch07_searching_assignment.c` |
+| 13 | Thêm nút đúng vị trí cho mã mới, tăng đúng một đơn vị cho mã đã có trong cây | `ch08_trees_assignment.c` |
+| 14 | Tìm trên cây và ghi dãy mã đã thăm theo thứ tự, kể cả khi mã vắng | `ch08_trees_assignment.c` |
+| 15 | Liệt kê tăng dần các mã nằm trong đoạn đóng cho trước | `ch08_trees_assignment.c` |
 
-Mở PowerShell trên Windows, vào thư mục `Ngonday` (thư mục chứa `main.c`, giữ
-`data/` cùng cấp), thay `XX` bằng mã nhóm:
+Chi tiết đầu vào, kết quả, trường hợp biên và bốn tiêu chí chấm của từng nhóm
+nằm trong phiếu `teamXX.pdf` tương ứng.
+
+### Quy ước đọc code, chỉ số và bộ đếm
+
+- Chỉ số mảng bắt đầu từ 0; vị trí người trong hàng chờ bắt đầu từ 1.
+- Mỗi lần đối chiếu khóa đang tìm với khóa của một bản ghi tính một lần so
+  sánh, kể cả lần tìm thấy; khóa ghép bốn trường vẫn tính một lần.
+- Mỗi lần chuyển một bản ghi đã có sang ô bên phải liền kề tính một lần dịch;
+  đặt bản ghi cần chèn vào chỗ trống cuối cùng không làm tăng bộ đếm.
+- Sĩ số là số sinh viên đã đăng ký lớp; sức chứa là số sinh viên tối đa lớp có
+  thể nhận; dung lượng mảng là số bản ghi mảng chứa được trước khi cấp phát
+  thêm. Ba đại lượng này khác nhau.
+- Giá trị trả về `true` báo hàm đã xử lý yêu cầu, kể cả khi kết quả nghiệp vụ
+  là mã vắng hoặc không thêm mới; kết quả nghiệp vụ ghi qua tham số đầu ra theo
+  phiếu nhóm.
+
+### Minh chứng phần chung cần giữ
+
+- Quyết định nhận/chờ: lưu đồ hoặc giả mã và dữ kiện khiến cùng một sinh viên
+  được nhận ở lớp còn chỗ nhưng phải chờ ở lớp đầy.
+- Hàng chờ và hoàn tác: số bản ghi lớp hiện có, số ô mảng đã cấp phát, người
+  được cấp chỗ, trạng thái trước và sau hoàn tác, vai trò của bản ghi trên đỉnh
+  ngăn xếp.
+- Sắp xếp và tìm kiếm: mô tả một lượt chèn; số lần so sánh của tìm tuần tự và
+  tìm nhị phân trong hai lần tìm riêng biệt, một lần khóa có mặt và một lần
+  khóa vắng.
+- Cây: vẽ hai cây từ hai thứ tự chèn chương trình cung cấp, dự đoán dãy duyệt
+  trái, gốc, phải rồi chạy đối chiếu; giải thích khi nào đệ quy dừng và chiều
+  cao cây ảnh hưởng thế nào đến số lời gọi đệ quy cùng tồn tại.
+
+### Kiểm tra bằng tay và nộp bài
+
+Với nhiệm vụ riêng, phân tích bốn tình huống ứng với bốn tiêu chí chấm: chạy
+một tình huống thường và một tình huống dễ sai, hai tình huống còn lại chỉ ghi
+dự đoán và lý do. Ít nhất một bộ dữ liệu do nhóm tự chọn. Ghi dự đoán trước khi
+chạy, sau khi chạy ghi kết quả thực tế quan sát được, kể cả khi khác dự đoán.
+
+Trước khi nộp, đối chiếu với bản sườn gốc để xác nhận mọi thay đổi chỉ nằm ở
+thân năm hàm được giao, bỏ lệnh in tạm, dùng lại dữ liệu gốc, biên dịch và chạy
+lại `common` cùng hai chế độ `normal` và `edge` của nhóm.
+
+Nộp qua Microsoft Teams: báo cáo chung viết theo mẫu
+`team_report_template.docx`, lưu thành `teamXX_report.docx`; một đại diện đóng
+gói thư mục `teamXX` thành `teamXX.zip`, giải nén thử, kiểm tra lệnh chạy và
+hình trong báo cáo, rồi đính kèm tệp ZIP trong mục Bài tập của lớp, chọn nộp bài
+và kiểm tra trạng thái đã nộp. Gói nộp gồm mã nguồn, dữ liệu CSV, lệnh biên dịch
+và chạy, bảng phân công kèm khai báo sử dụng AI, minh chứng phần chung và hai
+lượt kiểm tra nhiệm vụ riêng.
+
+### Chấm điểm
+
+Điểm bài tập lớn chiếm 30% điểm học phần. Điểm của từng sinh viên bằng điểm
+nhóm tối đa 6 cộng điểm cá nhân tối đa 4:
+
+| Thành phần | Điểm | Căn cứ |
+|---|---:|---|
+| Phần chung | 3 | Bốn hàm chung 1,5 điểm; minh chứng 1,5 điểm |
+| Nhiệm vụ riêng | 2 | Bốn tiêu chí, mỗi tiêu chí 0,5 điểm |
+| Hai lượt kiểm tra bằng tay | 1 | Mỗi lượt 0,25 cho đầu vào và dự đoán, 0,25 cho kết quả và nhận xét |
+| Trắc nghiệm cá nhân | 2 | Bốn câu trên giấy trong sáu phút |
+| Vấn đáp cá nhân | 2 | Giải thích phần phụ trách và dự đoán tác động của đầu vào thay đổi |
+
+### Quy định sử dụng AI
+
+Sinh viên được dùng AI để học và nhận góp ý, nhưng mỗi nhóm tự thiết kế thuật
+toán, tự viết mã cho năm hàm được giao, tự chạy chương trình và chịu trách
+nhiệm về bài nộp:
+
+- Học và làm quen công cụ: được hỏi khái niệm, cú pháp C, GCC, trình gỡ lỗi, ý
+  nghĩa thông báo lỗi hoặc ví dụ trên bài toán khác.
+- Gỡ lỗi và nhận góp ý: khi đã có phương án hoặc mã tự viết, được hỏi nguyên
+  nhân có thể gây lỗi, biến nên theo dõi hoặc nhờ đặt câu hỏi phản biện; sinh
+  viên tự chọn cách sửa, sửa mã và kiểm tra lại.
+- Viết năm hàm được giao: không yêu cầu hoặc sử dụng lời giải, giả mã chi tiết
+  hay bản vá do AI tạo riêng cho các hàm này, kể cả tính năng sinh mã trong
+  IDE; được dùng gợi ý tên biến, tên hàm và cú pháp thông thường.
+- Kiểm tra và minh chứng: nhóm tự chọn tình huống, tự ghi dự đoán, kết quả và
+  lời giải thích; được nhờ AI rà câu chữ sau khi viết.
+- Trắc nghiệm giấy và vấn đáp: mỗi sinh viên tự trả lời, không dùng AI.
+
+Khai báo sử dụng AI đúng quy định không bị trừ điểm. Mỗi thành viên ghi tên
+công cụ, việc đã hỏi và cách tự kiểm tra; nếu không dùng AI thì ghi rõ.
+
+## Hướng dẫn tự làm và tự kiểm tra
+
+Phần này giúp nhóm tự học và tự thiết kế kiểm tra. Đây không phải lời giải hay
+giả mã cho năm hàm được giao: nhóm tự đọc phiếu nhiệm vụ, tự quyết định cách
+cài đặt, tự viết mã và tự ghi dự đoán, kết quả, lời giải thích.
+
+### Cách tiếp cận một hàm được giao
+
+1. Đọc phiếu nhiệm vụ và phần chú thích quanh hàm trong tệp `.c`, ghi lại hợp
+   đồng của hàm: dữ liệu vào, kết quả ghi qua tham số đầu ra, giá trị trả về,
+   trạng thái phụ phải giữ đúng sau khi hàm kết thúc.
+2. Vẽ trạng thái trước và sau trên giấy với dữ liệu nhỏ tự chọn. Đánh dấu rõ
+   con trỏ, chỉ số, vị trí và bộ đếm nào thay đổi, cái nào phải giữ nguyên.
+3. Tự trả lời các câu hỏi tự kiểm ở mục tương ứng bên dưới trước khi viết mã.
+4. Viết mã trong đúng thân hàm được giao, biên dịch với
+   `-Wall -Wextra -pedantic` và xử lý mọi cảnh báo.
+5. Chạy `common`, `normal`, `edge`, rồi tự tạo thêm dữ liệu trên bản sao riêng
+   cho các nhóm trường hợp biên bên dưới. Ghi dự đoán trước khi chạy.
+6. Khi kết quả lệch dự đoán, thu nhỏ dữ liệu tới trường hợp sai nhỏ nhất, theo
+   dõi từng biến bằng trình gỡ lỗi hoặc in tạm trên bản sao riêng, rồi tự sửa.
+
+### Mô hình dữ liệu cần nắm
+
+| Kiểu | Vai trò cần hiểu |
+|---|---|
+| `Id` | Mã học phần hoặc mã sinh viên, lưu dưới dạng chuỗi |
+| `Key` | Khóa nhận diện một lớp gồm mã học phần, mã lớp, học kỳ và năm |
+| `Record` | Thông tin một lớp trong danh mục: khóa, sức chứa, sĩ số hiện tại |
+| `Catalog` | Mảng động các `Record`; số phần tử đang dùng khác dung lượng đã cấp phát |
+| `Section` | Một lớp đang vận hành: danh sách đã đăng ký, hàng chờ, lịch sử thay đổi |
+| `QUEUE` | Hàng chờ liên kết với con trỏ đầu, con trỏ đuôi và số người chờ; ba thành phần phải luôn khớp nhau |
+| `STACK` | Ngăn xếp các bản ghi thay đổi phục vụ hoàn tác |
+| `Change` | Một thay đổi có thể hoàn tác: người đã hủy, có ai được cấp chỗ hay không, người được cấp chỗ |
+| `BT_NODE` | Nút cây tìm kiếm nhị phân theo mã học phần, kèm số lớp của mã đó |
+
+Câu hỏi tự kiểm chung: sĩ số, sức chứa và dung lượng mảng khác nhau thế nào?
+Chỉ số mảng và vị trí hàng chờ bắt đầu từ đâu? Khi một thao tác thay đổi thành
+phần lớp nhưng sĩ số không đổi, trạng thái phụ nào vẫn phải cập nhật?
+
+### Mảng và danh mục lớp
+
+Kiến thức cần ôn: mảng động, chỉ số và đoạn nửa mở, chèn vào mảng đã sắp,
+dịch phần tử, tính ổn định khi khóa bằng nhau, phân biệt số phần tử đang dùng
+với dung lượng đã cấp phát.
+
+Câu hỏi tự kiểm:
+
+- Vị trí chèn nằm ở đầu, giữa hay cuối mảng thì những phần tử nào phải dịch?
+- Hai bản ghi có khóa bằng nhau thì thứ tự tương đối sau thao tác phải ra sao?
+- Bộ đếm dịch tăng khi nào, và thao tác đặt phần tử vào chỗ trống có được tính
+  là một lần dịch không?
+- Mảng rỗng, mảng một phần tử và mảng đã đầy dung lượng khác nhau ở điểm nào?
+
+Nhóm trường hợp biên cần tự thiết kế dữ liệu: mảng rỗng; một phần tử; chèn ở
+đầu, giữa, cuối; khóa trùng; khóa nhỏ hơn mọi phần tử; khóa lớn hơn mọi phần
+tử; mảng đã đầy dung lượng.
+
+Lỗi thường gặp: lệch một chỉ số, ghi đè phần tử chưa kịp dịch, quên cập nhật
+số phần tử đang dùng, nhầm dung lượng mảng với số bản ghi hiện có.
+
+### Hàng chờ và ngăn xếp
+
+Kiến thức cần ôn: danh sách liên kết đơn, con trỏ đầu và đuôi, hàng chờ vào
+trước ra trước, ngăn xếp vào sau ra trước, quyền sở hữu nút và giải phóng bộ
+nhớ đúng một lần.
+
+Câu hỏi tự kiểm:
+
+- Sau mỗi thao tác, con trỏ đầu, con trỏ đuôi và số người chờ phải thỏa quan
+  hệ gì khi hàng rỗng, một người và nhiều người?
+- Người được cấp chỗ khi có hủy đăng ký là ai, và bản ghi thay đổi cần lưu
+  những gì để hoàn tác khôi phục đúng trạng thái trước?
+- Nút nào thuộc về hàng chờ, nút nào đã tách ra và ai chịu trách nhiệm giải
+  phóng nó?
+- Khi nối hoặc chuyển nút giữa hai cấu trúc, trạng thái của cấu trúc nguồn sau
+  thao tác phải ra sao?
+
+Nhóm trường hợp biên cần tự thiết kế dữ liệu: hàng rỗng; một người; nhiều
+người; thao tác ở đầu, giữa, cuối; mã cần tìm vắng mặt; mã trùng; hủy đăng ký
+khi hàng chờ rỗng và khi có người chờ; hoàn tác ngay sau khi cấp chỗ.
+
+Lỗi thường gặp: cập nhật con trỏ đầu mà quên con trỏ đuôi hoặc số đếm, để
+con trỏ đuôi trỏ vào nút đã tách, giải phóng nút còn đang dùng, mất nút khi
+nối lại liên kết.
+
+### Sắp xếp
+
+Kiến thức cần ôn: sắp xếp chèn, sắp xếp chọn, tính ổn định, khóa sắp xếp ghép
+nhiều trường, cách đếm lần dịch và lần đổi chỗ theo quy ước của đề.
+
+Câu hỏi tự kiểm:
+
+- Một lượt của thuật toán xử lý đoạn nào của mảng, và phần đã sắp có tính chất
+  gì sau mỗi lượt?
+- Khi hai bản ghi bằng nhau theo khóa sắp xếp, thuật toán có giữ nguyên thứ tự
+  tương đối của chúng không, và đề yêu cầu điều gì?
+- Bộ đếm tăng ở thao tác nào; việc đặt phần tử vào vị trí cuối có tính không?
+- Mảng đã sắp, mảng ngược thứ tự và mảng toàn khóa bằng nhau cho kết quả đếm
+  khác nhau ra sao?
+
+Nhóm trường hợp biên cần tự thiết kế dữ liệu: mảng rỗng; một phần tử; đã sắp;
+ngược thứ tự; nhiều khóa bằng nhau; phần tử cần chèn ở đầu và ở cuối; đoạn
+chưa sắp chỉ còn một phần tử.
+
+Lỗi thường gặp: dịch thừa một phần tử, phá tính ổn định khi so sánh bằng,
+đếm cả thao tác đặt phần tử, đổi chỗ làm mất phần tử khi chưa lưu tạm.
+
+### Tìm kiếm
+
+Kiến thức cần ôn: tìm tuần tự, tìm nhị phân trên mảng đã sắp, tìm nhảy, đoạn
+nửa mở, bất biến vòng lặp, cách đếm lần so sánh khóa ghép, giá trị báo vắng
+mặt theo phiếu nhiệm vụ.
+
+Câu hỏi tự kiểm:
+
+- Trước mỗi bước thu hẹp, đoạn ứng viên còn chứa khóa cần tìm được bảo đảm
+  bằng bất biến nào?
+- Đoạn ứng viên rỗng, còn một phần tử và còn hai phần tử khác nhau thế nào?
+- Mỗi lần đối chiếu khóa tính mấy lần so sánh, kể cả lần tìm thấy và lần khóa
+  vắng mặt?
+- Kết quả cần trả là chỉ số trên mảng gốc, vị trí trong đoạn ứng viên, số lần
+  so sánh hay cả ba, và chúng khác nhau ra sao?
+
+Nhóm trường hợp biên cần tự thiết kế dữ liệu: mảng rỗng; một phần tử khớp và
+không khớp; khóa ở đầu, giữa, cuối; khóa vắng nhỏ hơn mọi phần tử, nằm giữa
+hai phần tử và lớn hơn mọi phần tử; nhiều bản ghi cùng mã học phần.
+
+Lỗi thường gặp: truy cập phần tử tại biên trên của đoạn nửa mở, thu hẹp đoạn
+không tiến triển gây lặp vô hạn, quên tính lần so sánh cuối, trả chỉ số tương
+đối thay vì chỉ số trên mảng gốc.
+
+### Cây tìm kiếm nhị phân và đệ quy
+
+Kiến thức cần ôn: tính chất cây tìm kiếm nhị phân, duyệt trung tự cho dãy tăng
+dần, đệ quy và điều kiện dừng, chiều cao cây và số lời gọi đệ quy cùng tồn
+tại, mã đã có trong cây so với mã mới.
+
+Câu hỏi tự kiểm:
+
+- Với một thứ tự chèn cho trước, cây trông thế nào, và thứ tự chèn khác có thể
+  cho cùng dãy duyệt trung tự nhưng chiều cao khác nhau không?
+- Đệ quy dừng ở đâu, và mỗi lời gọi xử lý cây con nào?
+- Khi mã đã tồn tại trong cây, điều gì thay đổi và điều gì không được tạo thêm?
+- Dãy mã đã thăm khi tìm một mã vắng mặt được xác định bằng đường đi nào?
+
+Nhóm trường hợp biên cần tự thiết kế dữ liệu: cây rỗng; một nút; mã mới nhỏ
+hơn mọi mã và lớn hơn mọi mã; mã đã tồn tại; chèn theo thứ tự tăng dần tạo
+cây lệch; đoạn mã cần liệt kê rỗng, chứa một mã và chứa nhiều mã.
+
+Lỗi thường gặp: quên điều kiện dừng, duyệt sai thứ tự trái, gốc, phải, tạo
+nút trùng cho mã đã có, ghi kết quả vượt quá sức chứa vùng đệm đầu ra.
+
+### Tự đánh giá trước khi nộp
+
+- [ ] Mỗi thành viên giải thích được hàm mình phụ trách mà không nhìn mã
+- [ ] Mỗi thành viên dự đoán được kết quả khi đầu vào thay đổi một chi tiết
+- [ ] Dự đoán của hai lượt kiểm tra bằng tay được ghi trước khi chạy
+- [ ] Minh chứng phần chung gắn với dữ kiện cụ thể, không viết chung chung
+- [ ] Bảng phân công khớp với người thực sự giải thích được từng phần
+- [ ] Khai báo sử dụng AI ghi rõ công cụ, việc đã hỏi và cách tự kiểm tra
+
+## Cấu trúc
+
+- `Giang-work/`: toàn bộ 42 tệp gốc, gồm code, `data/` và `documents/`.
+- `Ngonday/`: thư mục làm bài của nhóm; các tệp `.c` và `.h` trong đó là mã nguồn chương trình C11 mô phỏng đăng ký lớp học.
+- `Ngonday/data/`: dữ liệu CSV mẫu. Giữ nguyên khi nộp; chỉ sửa trên bản sao riêng khi cần thử đầu vào khác.
+
+## Biên dịch và chạy
+
+Mở PowerShell trên Windows tại thư mục gốc của repo, vào thư mục `Ngonday`
+(thư mục chứa `main.c`, giữ `data/` cùng cấp):
 
 ```powershell
 cd Ngonday
@@ -64,13 +337,35 @@ gcc -std=c11 -Wall -Wextra -pedantic (Get-ChildItem *.c).Name -o ac2050.exe
 .\ac2050.exe team XX edge
 ```
 
-Thông báo `CHUA LAM` nghĩa là chương trình vừa gọi đến một hàm còn trống cần
-nhóm tự cài đặt.
+Thay `XX` bằng mã nhóm. Thông báo `CHUA LAM` nghĩa là chương trình vừa gọi đến một hàm còn trống cần nhóm tự cài đặt.
+
+## Phạm vi được chỉnh sửa
+
+Chỉ thay đổi thân của năm hàm được giao, giữ nguyên tên hàm, kiểu trả về và danh sách tham số:
+
+- [ ] `append_queue_node` trong `ch05_stack_queue_assignment.c`
+- [ ] `shift_element_right` trong `ch06_sorting_assignment.c`
+- [ ] `narrow_search_range` trong `ch07_searching_assignment.c`
+- [ ] `traverse_inorder` trong `ch08_trees_assignment.c`
+- [ ] `teamXX` theo phiếu nhiệm vụ của nhóm
+
+Giữ nguyên `main.c`, mọi tệp `.h`, mã hỗ trợ, dữ liệu mẫu trong `data/`, cách gọi lệnh, định dạng đầu ra và các hàm `teamXX` của nhóm khác. Không thêm hàm phụ, tệp mã nguồn hay khai báo mới ngoài năm thân hàm được giao.
+
+## Checklist làm bài
+
+- [ ] Đọc đề chung và phiếu nhiệm vụ của nhóm trong `Giang-work/documents/`
+- [ ] Chạy thử `common`, `team XX normal`, `team XX edge` trên bản sườn gốc và ghi lại kết quả ban đầu
+- [ ] Phân công: mỗi thành viên ghi tên, hàm phụ trách và một tình huống sẽ kiểm tra
+- [ ] Tự thiết kế và viết bốn hàm chung
+- [ ] Tự thiết kế và viết hàm riêng `teamXX`
+- [ ] Kiểm tra phần chung: nhận/chờ/hoàn tác, một lượt sắp xếp chèn, số lần so sánh khi tìm kiếm, hai cây và duyệt trung thứ tự
+- [ ] Phân tích bốn tình huống của nhiệm vụ riêng theo bốn tiêu chí chấm; chạy một tình huống thường và một tình huống dễ sai, ghi dự đoán trước khi chạy rồi đối chiếu kết quả thực tế
+- [ ] Ít nhất một bộ dữ liệu kiểm tra do nhóm tự chọn (thử trên bản sao riêng, quay lại dữ liệu gốc trước khi nộp)
+- [ ] Viết báo cáo theo mẫu `team_report_template.docx`, lưu thành `teamXX_report.docx`
+- [ ] Điền bảng phân công, minh chứng và khai báo sử dụng AI của từng thành viên
+- [ ] Đối chiếu với bản sườn gốc: mọi thay đổi chỉ nằm trong thân năm hàm được giao, bỏ lệnh in tạm, dùng lại dữ liệu gốc
+- [ ] Biên dịch và chạy lại `common` cùng `normal`/`edge` của nhóm trước khi đóng gói nộp
 
 ## Quy định sử dụng AI
 
-Sinh viên được dùng AI để học khái niệm, cú pháp, ý nghĩa thông báo lỗi, ví dụ
-trên bài toán khác và nhận góp ý gỡ lỗi trên phương án hoặc mã đã tự viết.
-Không yêu cầu hoặc sử dụng lời giải, giả mã chi tiết hay bản vá do AI tạo riêng
-cho năm hàm được giao. Nhóm tự chọn tình huống kiểm tra, tự ghi dự đoán, kết
-quả và lời giải thích; khai báo việc sử dụng AI trong báo cáo.
+Theo đề bài: được dùng AI để học khái niệm, cú pháp, ý nghĩa thông báo lỗi và nhận góp ý gỡ lỗi trên phương án hoặc mã nhóm đã tự viết. Không yêu cầu hoặc sử dụng lời giải, giả mã chi tiết hay bản vá do AI tạo cho năm hàm được giao. Nhóm tự chọn hai tình huống kiểm tra, tự ghi dự đoán, kết quả và lời giải thích. Khai báo việc sử dụng AI đúng quy định trong báo cáo không bị trừ điểm.
