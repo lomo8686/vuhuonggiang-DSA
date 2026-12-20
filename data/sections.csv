@@ -1,0 +1,4 @@
+section_id,course_id,sec_id,semester,year,capacity,origin
+A,105,1,Fall,2009,2,university_large
+B,137,1,Spring,2002,2,university_large
+C,105,1,Fall,2010,2,simulated

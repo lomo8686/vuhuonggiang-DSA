@@ -1,0 +1,11 @@
+section_id,course_id,sec_id,semester,year,capacity,origin
+S01,105,1,Fall,2009,2,university_large
+S02,105,2,Fall,2002,2,university_large
+S03,137,1,Spring,2002,2,university_large
+S04,158,1,Fall,2008,2,university_large
+S05,158,2,Spring,2008,2,university_large
+S06,169,1,Spring,2007,2,university_large
+S07,169,2,Fall,2002,2,university_large
+S08,192,1,Fall,2002,2,university_large
+S09,200,1,Spring,2007,2,university_large
+S10,200,2,Fall,2002,2,university_large
