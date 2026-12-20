@@ -157,6 +157,167 @@ nhiệm về bài nộp:
 Khai báo sử dụng AI đúng quy định không bị trừ điểm. Mỗi thành viên ghi tên
 công cụ, việc đã hỏi và cách tự kiểm tra; nếu không dùng AI thì ghi rõ.
 
+## Hướng dẫn tự làm và tự kiểm tra
+
+Phần này giúp nhóm tự học và tự thiết kế kiểm tra. Đây không phải lời giải hay
+giả mã cho năm hàm được giao: nhóm tự đọc phiếu nhiệm vụ, tự quyết định cách
+cài đặt, tự viết mã và tự ghi dự đoán, kết quả, lời giải thích.
+
+### Cách tiếp cận một hàm được giao
+
+1. Đọc phiếu nhiệm vụ và phần chú thích quanh hàm trong tệp `.c`, ghi lại hợp
+   đồng của hàm: dữ liệu vào, kết quả ghi qua tham số đầu ra, giá trị trả về,
+   trạng thái phụ phải giữ đúng sau khi hàm kết thúc.
+2. Vẽ trạng thái trước và sau trên giấy với dữ liệu nhỏ tự chọn. Đánh dấu rõ
+   con trỏ, chỉ số, vị trí và bộ đếm nào thay đổi, cái nào phải giữ nguyên.
+3. Tự trả lời các câu hỏi tự kiểm ở mục tương ứng bên dưới trước khi viết mã.
+4. Viết mã trong đúng thân hàm được giao, biên dịch với
+   `-Wall -Wextra -pedantic` và xử lý mọi cảnh báo.
+5. Chạy `common`, `normal`, `edge`, rồi tự tạo thêm dữ liệu trên bản sao riêng
+   cho các nhóm trường hợp biên bên dưới. Ghi dự đoán trước khi chạy.
+6. Khi kết quả lệch dự đoán, thu nhỏ dữ liệu tới trường hợp sai nhỏ nhất, theo
+   dõi từng biến bằng trình gỡ lỗi hoặc in tạm trên bản sao riêng, rồi tự sửa.
+
+### Mô hình dữ liệu cần nắm
+
+| Kiểu | Vai trò cần hiểu |
+|---|---|
+| `Id` | Mã học phần hoặc mã sinh viên, lưu dưới dạng chuỗi |
+| `Key` | Khóa nhận diện một lớp gồm mã học phần, mã lớp, học kỳ và năm |
+| `Record` | Thông tin một lớp trong danh mục: khóa, sức chứa, sĩ số hiện tại |
+| `Catalog` | Mảng động các `Record`; số phần tử đang dùng khác dung lượng đã cấp phát |
+| `Section` | Một lớp đang vận hành: danh sách đã đăng ký, hàng chờ, lịch sử thay đổi |
+| `QUEUE` | Hàng chờ liên kết với con trỏ đầu, con trỏ đuôi và số người chờ; ba thành phần phải luôn khớp nhau |
+| `STACK` | Ngăn xếp các bản ghi thay đổi phục vụ hoàn tác |
+| `Change` | Một thay đổi có thể hoàn tác: người đã hủy, có ai được cấp chỗ hay không, người được cấp chỗ |
+| `BT_NODE` | Nút cây tìm kiếm nhị phân theo mã học phần, kèm số lớp của mã đó |
+
+Câu hỏi tự kiểm chung: sĩ số, sức chứa và dung lượng mảng khác nhau thế nào?
+Chỉ số mảng và vị trí hàng chờ bắt đầu từ đâu? Khi một thao tác thay đổi thành
+phần lớp nhưng sĩ số không đổi, trạng thái phụ nào vẫn phải cập nhật?
+
+### Mảng và danh mục lớp
+
+Kiến thức cần ôn: mảng động, chỉ số và đoạn nửa mở, chèn vào mảng đã sắp,
+dịch phần tử, tính ổn định khi khóa bằng nhau, phân biệt số phần tử đang dùng
+với dung lượng đã cấp phát.
+
+Câu hỏi tự kiểm:
+
+- Vị trí chèn nằm ở đầu, giữa hay cuối mảng thì những phần tử nào phải dịch?
+- Hai bản ghi có khóa bằng nhau thì thứ tự tương đối sau thao tác phải ra sao?
+- Bộ đếm dịch tăng khi nào, và thao tác đặt phần tử vào chỗ trống có được tính
+  là một lần dịch không?
+- Mảng rỗng, mảng một phần tử và mảng đã đầy dung lượng khác nhau ở điểm nào?
+
+Nhóm trường hợp biên cần tự thiết kế dữ liệu: mảng rỗng; một phần tử; chèn ở
+đầu, giữa, cuối; khóa trùng; khóa nhỏ hơn mọi phần tử; khóa lớn hơn mọi phần
+tử; mảng đã đầy dung lượng.
+
+Lỗi thường gặp: lệch một chỉ số, ghi đè phần tử chưa kịp dịch, quên cập nhật
+số phần tử đang dùng, nhầm dung lượng mảng với số bản ghi hiện có.
+
+### Hàng chờ và ngăn xếp
+
+Kiến thức cần ôn: danh sách liên kết đơn, con trỏ đầu và đuôi, hàng chờ vào
+trước ra trước, ngăn xếp vào sau ra trước, quyền sở hữu nút và giải phóng bộ
+nhớ đúng một lần.
+
+Câu hỏi tự kiểm:
+
+- Sau mỗi thao tác, con trỏ đầu, con trỏ đuôi và số người chờ phải thỏa quan
+  hệ gì khi hàng rỗng, một người và nhiều người?
+- Người được cấp chỗ khi có hủy đăng ký là ai, và bản ghi thay đổi cần lưu
+  những gì để hoàn tác khôi phục đúng trạng thái trước?
+- Nút nào thuộc về hàng chờ, nút nào đã tách ra và ai chịu trách nhiệm giải
+  phóng nó?
+- Khi nối hoặc chuyển nút giữa hai cấu trúc, trạng thái của cấu trúc nguồn sau
+  thao tác phải ra sao?
+
+Nhóm trường hợp biên cần tự thiết kế dữ liệu: hàng rỗng; một người; nhiều
+người; thao tác ở đầu, giữa, cuối; mã cần tìm vắng mặt; mã trùng; hủy đăng ký
+khi hàng chờ rỗng và khi có người chờ; hoàn tác ngay sau khi cấp chỗ.
+
+Lỗi thường gặp: cập nhật con trỏ đầu mà quên con trỏ đuôi hoặc số đếm, để
+con trỏ đuôi trỏ vào nút đã tách, giải phóng nút còn đang dùng, mất nút khi
+nối lại liên kết.
+
+### Sắp xếp
+
+Kiến thức cần ôn: sắp xếp chèn, sắp xếp chọn, tính ổn định, khóa sắp xếp ghép
+nhiều trường, cách đếm lần dịch và lần đổi chỗ theo quy ước của đề.
+
+Câu hỏi tự kiểm:
+
+- Một lượt của thuật toán xử lý đoạn nào của mảng, và phần đã sắp có tính chất
+  gì sau mỗi lượt?
+- Khi hai bản ghi bằng nhau theo khóa sắp xếp, thuật toán có giữ nguyên thứ tự
+  tương đối của chúng không, và đề yêu cầu điều gì?
+- Bộ đếm tăng ở thao tác nào; việc đặt phần tử vào vị trí cuối có tính không?
+- Mảng đã sắp, mảng ngược thứ tự và mảng toàn khóa bằng nhau cho kết quả đếm
+  khác nhau ra sao?
+
+Nhóm trường hợp biên cần tự thiết kế dữ liệu: mảng rỗng; một phần tử; đã sắp;
+ngược thứ tự; nhiều khóa bằng nhau; phần tử cần chèn ở đầu và ở cuối; đoạn
+chưa sắp chỉ còn một phần tử.
+
+Lỗi thường gặp: dịch thừa một phần tử, phá tính ổn định khi so sánh bằng,
+đếm cả thao tác đặt phần tử, đổi chỗ làm mất phần tử khi chưa lưu tạm.
+
+### Tìm kiếm
+
+Kiến thức cần ôn: tìm tuần tự, tìm nhị phân trên mảng đã sắp, tìm nhảy, đoạn
+nửa mở, bất biến vòng lặp, cách đếm lần so sánh khóa ghép, giá trị báo vắng
+mặt theo phiếu nhiệm vụ.
+
+Câu hỏi tự kiểm:
+
+- Trước mỗi bước thu hẹp, đoạn ứng viên còn chứa khóa cần tìm được bảo đảm
+  bằng bất biến nào?
+- Đoạn ứng viên rỗng, còn một phần tử và còn hai phần tử khác nhau thế nào?
+- Mỗi lần đối chiếu khóa tính mấy lần so sánh, kể cả lần tìm thấy và lần khóa
+  vắng mặt?
+- Kết quả cần trả là chỉ số trên mảng gốc, vị trí trong đoạn ứng viên, số lần
+  so sánh hay cả ba, và chúng khác nhau ra sao?
+
+Nhóm trường hợp biên cần tự thiết kế dữ liệu: mảng rỗng; một phần tử khớp và
+không khớp; khóa ở đầu, giữa, cuối; khóa vắng nhỏ hơn mọi phần tử, nằm giữa
+hai phần tử và lớn hơn mọi phần tử; nhiều bản ghi cùng mã học phần.
+
+Lỗi thường gặp: truy cập phần tử tại biên trên của đoạn nửa mở, thu hẹp đoạn
+không tiến triển gây lặp vô hạn, quên tính lần so sánh cuối, trả chỉ số tương
+đối thay vì chỉ số trên mảng gốc.
+
+### Cây tìm kiếm nhị phân và đệ quy
+
+Kiến thức cần ôn: tính chất cây tìm kiếm nhị phân, duyệt trung tự cho dãy tăng
+dần, đệ quy và điều kiện dừng, chiều cao cây và số lời gọi đệ quy cùng tồn
+tại, mã đã có trong cây so với mã mới.
+
+Câu hỏi tự kiểm:
+
+- Với một thứ tự chèn cho trước, cây trông thế nào, và thứ tự chèn khác có thể
+  cho cùng dãy duyệt trung tự nhưng chiều cao khác nhau không?
+- Đệ quy dừng ở đâu, và mỗi lời gọi xử lý cây con nào?
+- Khi mã đã tồn tại trong cây, điều gì thay đổi và điều gì không được tạo thêm?
+- Dãy mã đã thăm khi tìm một mã vắng mặt được xác định bằng đường đi nào?
+
+Nhóm trường hợp biên cần tự thiết kế dữ liệu: cây rỗng; một nút; mã mới nhỏ
+hơn mọi mã và lớn hơn mọi mã; mã đã tồn tại; chèn theo thứ tự tăng dần tạo
+cây lệch; đoạn mã cần liệt kê rỗng, chứa một mã và chứa nhiều mã.
+
+Lỗi thường gặp: quên điều kiện dừng, duyệt sai thứ tự trái, gốc, phải, tạo
+nút trùng cho mã đã có, ghi kết quả vượt quá sức chứa vùng đệm đầu ra.
+
+### Tự đánh giá trước khi nộp
+
+- [ ] Mỗi thành viên giải thích được hàm mình phụ trách mà không nhìn mã
+- [ ] Mỗi thành viên dự đoán được kết quả khi đầu vào thay đổi một chi tiết
+- [ ] Dự đoán của hai lượt kiểm tra bằng tay được ghi trước khi chạy
+- [ ] Minh chứng phần chung gắn với dữ kiện cụ thể, không viết chung chung
+- [ ] Bảng phân công khớp với người thực sự giải thích được từng phần
+- [ ] Khai báo sử dụng AI ghi rõ công cụ, việc đã hỏi và cách tự kiểm tra
+
 ## Cấu trúc
 
 - Các tệp `.c` và `.h` ở cấp thư mục này: mã nguồn chương trình C11 mô phỏng đăng ký lớp học.
