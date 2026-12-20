@@ -25,6 +25,78 @@ ghi ngoài lượt chèn.
 Phiếu chi tiết: `team05.pdf` và `team07.pdf` trong thư mục `documents/` của
 bộ sườn gốc.
 
+## Sơ đồ trực quan
+
+### Luồng đăng ký, hủy và hoàn tác
+
+```mermaid
+flowchart TD
+    A[Sinh viên xin đăng ký lớp] --> B{Lớp còn chỗ?}
+    B -->|Còn chỗ| C[Vào danh sách đã đăng ký]
+    B -->|Hết chỗ| D[Vào cuối hàng chờ]
+    C --> E[Có người hủy đăng ký]
+    E --> F{Hàng chờ có người?}
+    F -->|Có| G[Người đầu hàng chờ được cấp chỗ]
+    F -->|Không| H[Lớp còn một chỗ trống]
+    G --> I[Hoàn tác]
+    I --> J[Người đã hủy trở lại lớp]
+    J --> K[Người từng được cấp chỗ về đầu hàng chờ]
+```
+
+### Sáu hàm nằm ở file nào
+
+```mermaid
+flowchart LR
+    subgraph N[Thư mục Ngonday]
+        F5[ch05_stack_queue_assignment.c] --> A1[append_queue_node]
+        F5 --> A2[team05]
+        F6[ch06_sorting_assignment.c] --> B1[shift_element_right]
+        F6 --> B2[team07]
+        F7[ch07_searching_assignment.c] --> C1[narrow_search_range]
+        F8[ch08_trees_assignment.c] --> D1[traverse_inorder]
+    end
+```
+
+### Cấu trúc repo
+
+```mermaid
+flowchart TD
+    R[Repo] --> G[Giang-work: bản gốc để đối chiếu]
+    R --> N[Ngonday: thư mục làm bài]
+    R --> M[README.md: tài liệu chung]
+    G --> G1[18 tệp code và header]
+    G --> G2[data: 6 CSV mẫu]
+    G --> G3[documents: đề bài, phiếu 15 nhóm, mẫu báo cáo]
+    N --> N1[18 tệp code và header]
+    N --> N2[data: 6 CSV mẫu]
+```
+
+### Quy trình làm một hàm
+
+```mermaid
+flowchart LR
+    A[Đọc chú thích trên hàm] --> B[Đọc tệp h và phiếu nhiệm vụ]
+    B --> C[Vẽ trạng thái trước và sau]
+    C --> D[Ghi dự đoán]
+    D --> E[Viết code vào thân hàm]
+    E --> F[Biên dịch bằng GCC]
+    F --> G[Chạy common và normal, edge]
+    G --> H{Kết quả khớp dự đoán?}
+    H -->|Chưa| C
+    H -->|Khớp| I[Ghi minh chứng]
+```
+
+### Phân bổ điểm của một sinh viên
+
+```mermaid
+pie title Điểm bài tập lớn, thang 10
+    "Phần chung" : 3
+    "Nhiệm vụ riêng" : 2
+    "Kiểm tra bằng tay" : 1
+    "Trắc nghiệm cá nhân" : 2
+    "Vấn đáp cá nhân" : 2
+```
+
 ## Tóm tắt đề bài
 
 > Đây là bản tóm tắt để tra cứu nhanh, không thay thế đề gốc. Đề đầy đủ nằm ở
