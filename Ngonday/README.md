@@ -2,8 +2,28 @@
 
 Thư mục này chứa bản sao code và dữ liệu từ bộ sườn gốc để nhóm tự hoàn thiện bài tập lớn. Đề bài, phiếu nhiệm vụ theo nhóm và mẫu báo cáo nằm ở `../Giang-work/documents/`.
 
-> Mã nhóm: **XX** (thay bằng mã nhóm được giao, ví dụ `09`)
-> Hàm riêng của nhóm: **`teamXX`**
+> Nhiệm vụ riêng cần làm: **`team05`** và **`team07`**
+> Bốn hàm chung vẫn phải làm như mọi nhóm
+
+## Nhiệm vụ trọng tâm: team05 và team07
+
+Ngoài bốn hàm chung, phần việc ở đây tập trung vào hai hàm riêng:
+
+| Hàm | Tệp | Nội dung | Lệnh kiểm tra |
+|---|---|---|---|
+| `team05` | `ch05_stack_queue_assignment.c` | Dùng một bản ghi thay đổi để khôi phục người đã hủy đăng ký; nếu từng có người được cấp chỗ thay thế, đưa người đó ra khỏi lớp và về đầu hàng chờ | `team 05 normal`, `team 05 edge` |
+| `team07` | `ch06_sorting_assignment.c` | Một lượt chèn ổn định theo số chỗ trống tăng dần, trả số lần dịch; giữ thứ tự ban đầu khi số chỗ trống bằng nhau và giữ nguyên phần mảng ngoài lượt chèn | `team 07 normal`, `team 07 edge` |
+
+Bốn tiêu chí chấm của `team05`: khôi phục người đã hủy khi không ai được cấp
+chỗ; người từng thay thế rời khỏi lớp sau hoàn tác; người đó về đúng đầu hàng
+chờ; hai lần hoàn tác liên tiếp phục hồi đúng lớp và hàng sau từng lần gọi.
+
+Bốn tiêu chí chấm của `team07`: chèn đúng vị trí vào đoạn đã sắp; giữ thứ tự
+ban đầu khi số chỗ trống bằng nhau; đếm đúng số bản ghi dịch; giữ nguyên bản
+ghi ngoài lượt chèn.
+
+Phiếu chi tiết: `team05.pdf` và `team07.pdf` trong thư mục `documents/` của
+bộ sườn gốc.
 
 ## Tóm tắt đề bài
 
@@ -48,7 +68,7 @@ tham số:
 
 Giữ nguyên `main.c`, mọi tệp `.h`, mã hỗ trợ, dữ liệu mẫu trong `data/`, cách
 gọi lệnh và định dạng đầu ra. Không thêm hàm phụ, tệp mã nguồn hay khai báo mới
-ngoài năm thân hàm được giao, và giữ nguyên các hàm của nhóm khác trong cùng
+ngoài các thân hàm được giao, và giữ nguyên các hàm của nhóm khác trong cùng
 tệp. Được đọc và chạy toàn bộ sườn, dùng các kiểu dữ liệu, hằng số và hàm hỗ
 trợ cấp sẵn theo yêu cầu của từng hàm. Muốn in tạm, đổi đầu vào hoặc sửa CSV để
 thử thì chỉ làm trên bản sao riêng.
@@ -331,11 +351,13 @@ Mở PowerShell trên Windows tại thư mục `Ngonday` (thư mục chứa `mai
 ```powershell
 gcc -std=c11 -Wall -Wextra -pedantic (Get-ChildItem *.c).Name -o ac2050.exe
 .\ac2050.exe common
-.\ac2050.exe team XX normal
-.\ac2050.exe team XX edge
+.\ac2050.exe team 05 normal
+.\ac2050.exe team 05 edge
+.\ac2050.exe team 07 normal
+.\ac2050.exe team 07 edge
 ```
 
-Thay `XX` bằng mã nhóm. Thông báo `CHUA LAM` nghĩa là chương trình vừa gọi đến một hàm còn trống cần nhóm tự cài đặt.
+Thông báo `CHUA LAM` nghĩa là chương trình vừa gọi đến một hàm còn trống cần nhóm tự cài đặt.
 
 ## Phạm vi được chỉnh sửa
 
@@ -345,17 +367,18 @@ Chỉ thay đổi thân của năm hàm được giao, giữ nguyên tên hàm, 
 - [ ] `shift_element_right` trong `ch06_sorting_assignment.c`
 - [ ] `narrow_search_range` trong `ch07_searching_assignment.c`
 - [ ] `traverse_inorder` trong `ch08_trees_assignment.c`
-- [ ] `teamXX` theo phiếu nhiệm vụ của nhóm
+- [ ] `team05` trong `ch05_stack_queue_assignment.c`
+- [ ] `team07` trong `ch06_sorting_assignment.c`
 
-Giữ nguyên `main.c`, mọi tệp `.h`, mã hỗ trợ, dữ liệu mẫu trong `data/`, cách gọi lệnh, định dạng đầu ra và các hàm `teamXX` của nhóm khác. Không thêm hàm phụ, tệp mã nguồn hay khai báo mới ngoài năm thân hàm được giao.
+Giữ nguyên `main.c`, mọi tệp `.h`, mã hỗ trợ, dữ liệu mẫu trong `data/`, cách gọi lệnh, định dạng đầu ra và các hàm `teamXX` của nhóm khác. Không thêm hàm phụ, tệp mã nguồn hay khai báo mới ngoài các thân hàm được giao.
 
 ## Checklist làm bài
 
 - [ ] Đọc đề chung và phiếu nhiệm vụ của nhóm trong `../Giang-work/documents/`
-- [ ] Chạy thử `common`, `team XX normal`, `team XX edge` trên bản sườn gốc và ghi lại kết quả ban đầu
+- [ ] Chạy thử `common`, `team 05 normal`, `team 05 edge`, `team 07 normal`, `team 07 edge` trên bản sườn gốc và ghi lại kết quả ban đầu
 - [ ] Phân công: mỗi thành viên ghi tên, hàm phụ trách và một tình huống sẽ kiểm tra
 - [ ] Tự thiết kế và viết bốn hàm chung
-- [ ] Tự thiết kế và viết hàm riêng `teamXX`
+- [ ] Tự thiết kế và viết hai hàm riêng `team05` và `team07`
 - [ ] Kiểm tra phần chung: nhận/chờ/hoàn tác, một lượt sắp xếp chèn, số lần so sánh khi tìm kiếm, hai cây và duyệt trung thứ tự
 - [ ] Phân tích bốn tình huống của nhiệm vụ riêng theo bốn tiêu chí chấm; chạy một tình huống thường và một tình huống dễ sai, ghi dự đoán trước khi chạy rồi đối chiếu kết quả thực tế
 - [ ] Ít nhất một bộ dữ liệu kiểm tra do nhóm tự chọn (thử trên bản sao riêng, quay lại dữ liệu gốc trước khi nộp)
