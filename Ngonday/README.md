@@ -164,24 +164,14 @@ công cụ, việc đã hỏi và cách tự kiểm tra; nếu không dùng AI t
 
 ## Biên dịch và chạy
 
-Mở terminal tại thư mục `Ngonday` (thư mục chứa `main.c`, giữ `data/` cùng cấp).
-
-Windows, PowerShell có GCC:
+Mở PowerShell trên Windows tại thư mục `Ngonday` (thư mục chứa `main.c`, giữ
+`data/` cùng cấp):
 
 ```powershell
 gcc -std=c11 -Wall -Wextra -pedantic (Get-ChildItem *.c).Name -o ac2050.exe
 .\ac2050.exe common
 .\ac2050.exe team XX normal
 .\ac2050.exe team XX edge
-```
-
-Linux hoặc macOS:
-
-```bash
-gcc -std=c11 -Wall -Wextra -pedantic *.c -o ac2050
-./ac2050 common
-./ac2050 team XX normal
-./ac2050 team XX edge
 ```
 
 Thay `XX` bằng mã nhóm. Thông báo `CHUA LAM` nghĩa là chương trình vừa gọi đến một hàm còn trống cần nhóm tự cài đặt.

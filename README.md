@@ -53,10 +53,8 @@ giữ, cách kiểm tra bằng tay, đóng gói nộp bài và bảng chấm đi
 
 ## Biên dịch và chạy nhanh
 
-Mở terminal tại thư mục `Ngonday` (thư mục chứa `main.c`, giữ `data/` cùng
-cấp), thay `XX` bằng mã nhóm:
-
-Windows, PowerShell có GCC:
+Mở PowerShell trên Windows, vào thư mục `Ngonday` (thư mục chứa `main.c`, giữ
+`data/` cùng cấp), thay `XX` bằng mã nhóm:
 
 ```powershell
 cd Ngonday
@@ -64,16 +62,6 @@ gcc -std=c11 -Wall -Wextra -pedantic (Get-ChildItem *.c).Name -o ac2050.exe
 .\ac2050.exe common
 .\ac2050.exe team XX normal
 .\ac2050.exe team XX edge
-```
-
-Linux hoặc macOS:
-
-```bash
-cd Ngonday
-gcc -std=c11 -Wall -Wextra -pedantic *.c -o ac2050
-./ac2050 common
-./ac2050 team XX normal
-./ac2050 team XX edge
 ```
 
 Thông báo `CHUA LAM` nghĩa là chương trình vừa gọi đến một hàm còn trống cần
