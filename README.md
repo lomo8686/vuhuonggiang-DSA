@@ -25,111 +25,6 @@ ghi ngoài lượt chèn.
 Phiếu chi tiết: `team05.pdf` và `team07.pdf` trong thư mục `documents/` của
 bộ sườn gốc.
 
-## Yêu cầu của đề bài
-
-Bài tập lớn chiếm 30% điểm học phần. Mỗi sinh viên tối đa 6 điểm nhóm và 4
-điểm cá nhân. Nhóm hai đến bốn sinh viên hoàn thiện chương trình trong bốn
-tuần; tuần thứ năm, nhóm chạy chương trình đã nộp và từng thành viên giải
-thích kết quả khi giảng viên thay đổi đầu vào.
-
-Yêu cầu cụ thể:
-
-- Hoàn thiện bốn hàm chung và nhiệm vụ riêng được giao. Ở đây nhiệm vụ riêng
-  gồm cả `team05` và `team07`, tổng cộng sáu hàm.
-- Chỉ thay đổi thân các hàm được giao. Giữ nguyên tên hàm, kiểu trả về, tham
-  số, `main.c`, mọi tệp `.h`, mã hỗ trợ, dữ liệu mẫu, cách gọi lệnh, định dạng
-  đầu ra và hàm của nhóm khác.
-- Không thêm hàm phụ, tệp mã nguồn hay khai báo mới ngoài thân hàm được giao.
-  In tạm, đổi đầu vào hoặc sửa CSV để thử chỉ làm trên bản sao riêng.
-- Giữ minh chứng phần chung: quyết định nhận/chờ, hàng chờ và hoàn tác, sắp
-  xếp và tìm kiếm, cây và đệ quy.
-- Với mỗi nhiệm vụ riêng, phân tích bốn tình huống ứng với bốn tiêu chí chấm:
-  chạy một tình huống thường và một tình huống dễ sai, ghi dự đoán trước khi
-  chạy; hai tình huống còn lại chỉ ghi dự đoán và lý do. Ít nhất một đầu vào
-  do nhóm tự chọn.
-- Nộp qua Microsoft Teams: báo cáo `teamXX_report.docx` theo mẫu, gói
-  `teamXX.zip` gồm mã nguồn, dữ liệu CSV, lệnh biên dịch và chạy, bảng phân
-  công, khai báo sử dụng AI, minh chứng và hai lượt kiểm tra bằng tay.
-- Điểm cá nhân gồm trắc nghiệm giấy bốn câu trong sáu phút và vấn đáp, trong
-  đó giảng viên thay đổi đầu vào và yêu cầu dự đoán trước khi chạy.
-
-## Phân tích hướng làm
-
-Bản chất bài này không phải xây hệ thống đăng ký hoàn chỉnh, mà là vận dụng
-cấu trúc dữ liệu và thuật toán vào một sườn có sẵn, rồi chứng minh nhóm hiểu
-cách chương trình vận hành. Code mỗi hàm không dài; điểm khó là trạng thái đi
-kèm phải luôn đúng sau mỗi thao tác.
-
-Sáu hàm cần làm, hiểu bằng lời thường:
-
-1. `append_queue_node`: thêm một người vào cuối hàng chờ. Cần hiểu quan hệ
-   giữa con trỏ đầu, con trỏ đuôi và số người chờ khi hàng rỗng, một người và
-   nhiều người.
-2. `shift_element_right`: trong sắp xếp chèn, dịch một phần tử sang phải một
-   ô để lấy chỗ trống. Cần hiểu chỉ số nào đang dịch và bộ đếm dịch tăng khi
-   nào.
-3. `narrow_search_range`: trong tìm kiếm nhị phân, thu hẹp đoạn ứng viên sau
-   một lần so sánh. Cần hiểu bất biến đoạn nửa mở và trường hợp đoạn còn một
-   phần tử.
-4. `traverse_inorder`: duyệt cây theo thứ tự trái, gốc, phải và ghi mã học
-   phần vào danh sách kết quả. Cần hiểu điều kiện dừng đệ quy và vì sao dãy
-   thu được tăng dần.
-5. `team05`: hoàn tác một lần hủy đăng ký từ bản ghi thay đổi. Cần hiểu trạng
-   thái lớp và hàng chờ trước, trong và sau khi cấp chỗ, nhất là trường hợp
-   không ai được cấp chỗ và hai lần hoàn tác liên tiếp.
-6. `team07`: một lượt chèn ổn định theo số chỗ trống tăng dần, trả số lần
-   dịch. Cần hiểu tính ổn định khi số chỗ trống bằng nhau và vì sao phần mảng
-   ngoài lượt chèn phải giữ nguyên.
-
-Cách tư duy chung cho từng hàm: đọc hợp đồng hàm, vẽ trạng thái trước và sau
-trên giấy với dữ liệu nhỏ, ghi dự đoán, viết mã, chạy kiểm tra, đối chiếu.
-Trường hợp biên và câu hỏi tự kiểm cho từng nhóm chủ đề nằm ở mục "Hướng dẫn
-tự làm và tự kiểm tra" bên dưới.
-
-## Thao tác mở file và chỉnh sửa
-
-Chỉ cần mở bốn tệp trong thư mục `Ngonday/` để viết code:
-
-| Tệp mở lên | Hàm cần viết | Vị trí trong tệp |
-|---|---|---|
-| `ch05_stack_queue_assignment.c` | `append_queue_node`, `team05` | Dòng 6 và dòng 45 |
-| `ch06_sorting_assignment.c` | `shift_element_right`, `team07` | Dòng 6 và dòng 14 |
-| `ch07_searching_assignment.c` | `narrow_search_range` | Dòng 6 |
-| `ch08_trees_assignment.c` | `traverse_inorder` | Dòng 6 |
-
-Quy trình cho từng hàm:
-
-1. Mở tệp, tìm tên hàm, đọc phần chú thích mô tả yêu cầu ngay trên hàm.
-2. Mở tệp `.h` cùng chương và `dsa.h` để xem kiểu dữ liệu liên quan. Chỉ đọc,
-   không sửa tệp `.h`.
-3. Đọc phiếu nhiệm vụ trong `Giang-work/documents/`, ví dụ `team05.pdf` và
-   `team07.pdf`, để nắm bốn tiêu chí chấm.
-4. Vẽ trạng thái trước và sau, ghi dự đoán kết quả trước khi viết mã.
-5. Viết code vào đúng thân hàm, thay phần `TODO` và dòng báo `CHUA LAM`. Giữ
-   nguyên tên hàm, tham số, kiểu trả về và các hàm khác trong tệp.
-6. Lưu tệp, mở PowerShell tại thư mục `Ngonday`, biên dịch và chạy:
-
-```powershell
-cd Ngonday
-gcc -std=c11 -Wall -Wextra -pedantic (Get-ChildItem *.c).Name -o ac2050.exe
-.\ac2050.exe common
-.\ac2050.exe team 05 normal
-.\ac2050.exe team 05 edge
-.\ac2050.exe team 07 normal
-.\ac2050.exe team 07 edge
-```
-
-7. Đối chiếu kết quả với dự đoán. Còn `CHUA LAM` ở đâu là hàm đó chưa viết
-   hoặc viết chưa đúng chỗ. Làm xong hàm nào kiểm tra ngay hàm đó.
-
-Thứ tự làm gợi ý: bốn hàm chung theo thứ tự chương 5, 6, 7, 8, rồi `team05`,
-cuối cùng `team07`.
-
-Tệp chỉ đọc, không sửa: `main.c`, `support.c`, `data_csv.c`, mọi tệp `.h`,
-mã hỗ trợ `ch05_stack_queue.c`, `ch07_searching.c`, `ch08_trees.c` và dữ liệu
-trong `Ngonday/data/`. Thư mục `Giang-work/` là bản gốc để đối chiếu, không
-làm bài trong đó.
-
 ## Tóm tắt đề bài
 
 > Đây là bản tóm tắt để tra cứu nhanh, không thay thế đề gốc. Đề đầy đủ nằm ở
@@ -281,6 +176,111 @@ nhiệm về bài nộp:
 
 Khai báo sử dụng AI đúng quy định không bị trừ điểm. Mỗi thành viên ghi tên
 công cụ, việc đã hỏi và cách tự kiểm tra; nếu không dùng AI thì ghi rõ.
+
+## Yêu cầu của đề bài
+
+Bài tập lớn chiếm 30% điểm học phần. Mỗi sinh viên tối đa 6 điểm nhóm và 4
+điểm cá nhân. Nhóm hai đến bốn sinh viên hoàn thiện chương trình trong bốn
+tuần; tuần thứ năm, nhóm chạy chương trình đã nộp và từng thành viên giải
+thích kết quả khi giảng viên thay đổi đầu vào.
+
+Yêu cầu cụ thể:
+
+- Hoàn thiện bốn hàm chung và nhiệm vụ riêng được giao. Ở đây nhiệm vụ riêng
+  gồm cả `team05` và `team07`, tổng cộng sáu hàm.
+- Chỉ thay đổi thân các hàm được giao. Giữ nguyên tên hàm, kiểu trả về, tham
+  số, `main.c`, mọi tệp `.h`, mã hỗ trợ, dữ liệu mẫu, cách gọi lệnh, định dạng
+  đầu ra và hàm của nhóm khác.
+- Không thêm hàm phụ, tệp mã nguồn hay khai báo mới ngoài thân hàm được giao.
+  In tạm, đổi đầu vào hoặc sửa CSV để thử chỉ làm trên bản sao riêng.
+- Giữ minh chứng phần chung: quyết định nhận/chờ, hàng chờ và hoàn tác, sắp
+  xếp và tìm kiếm, cây và đệ quy.
+- Với mỗi nhiệm vụ riêng, phân tích bốn tình huống ứng với bốn tiêu chí chấm:
+  chạy một tình huống thường và một tình huống dễ sai, ghi dự đoán trước khi
+  chạy; hai tình huống còn lại chỉ ghi dự đoán và lý do. Ít nhất một đầu vào
+  do nhóm tự chọn.
+- Nộp qua Microsoft Teams: báo cáo `teamXX_report.docx` theo mẫu, gói
+  `teamXX.zip` gồm mã nguồn, dữ liệu CSV, lệnh biên dịch và chạy, bảng phân
+  công, khai báo sử dụng AI, minh chứng và hai lượt kiểm tra bằng tay.
+- Điểm cá nhân gồm trắc nghiệm giấy bốn câu trong sáu phút và vấn đáp, trong
+  đó giảng viên thay đổi đầu vào và yêu cầu dự đoán trước khi chạy.
+
+## Phân tích hướng làm
+
+Bản chất bài này không phải xây hệ thống đăng ký hoàn chỉnh, mà là vận dụng
+cấu trúc dữ liệu và thuật toán vào một sườn có sẵn, rồi chứng minh nhóm hiểu
+cách chương trình vận hành. Code mỗi hàm không dài; điểm khó là trạng thái đi
+kèm phải luôn đúng sau mỗi thao tác.
+
+Sáu hàm cần làm, hiểu bằng lời thường:
+
+1. `append_queue_node`: thêm một người vào cuối hàng chờ. Cần hiểu quan hệ
+   giữa con trỏ đầu, con trỏ đuôi và số người chờ khi hàng rỗng, một người và
+   nhiều người.
+2. `shift_element_right`: trong sắp xếp chèn, dịch một phần tử sang phải một
+   ô để lấy chỗ trống. Cần hiểu chỉ số nào đang dịch và bộ đếm dịch tăng khi
+   nào.
+3. `narrow_search_range`: trong tìm kiếm nhị phân, thu hẹp đoạn ứng viên sau
+   một lần so sánh. Cần hiểu bất biến đoạn nửa mở và trường hợp đoạn còn một
+   phần tử.
+4. `traverse_inorder`: duyệt cây theo thứ tự trái, gốc, phải và ghi mã học
+   phần vào danh sách kết quả. Cần hiểu điều kiện dừng đệ quy và vì sao dãy
+   thu được tăng dần.
+5. `team05`: hoàn tác một lần hủy đăng ký từ bản ghi thay đổi. Cần hiểu trạng
+   thái lớp và hàng chờ trước, trong và sau khi cấp chỗ, nhất là trường hợp
+   không ai được cấp chỗ và hai lần hoàn tác liên tiếp.
+6. `team07`: một lượt chèn ổn định theo số chỗ trống tăng dần, trả số lần
+   dịch. Cần hiểu tính ổn định khi số chỗ trống bằng nhau và vì sao phần mảng
+   ngoài lượt chèn phải giữ nguyên.
+
+Cách tư duy chung cho từng hàm: đọc hợp đồng hàm, vẽ trạng thái trước và sau
+trên giấy với dữ liệu nhỏ, ghi dự đoán, viết mã, chạy kiểm tra, đối chiếu.
+Trường hợp biên và câu hỏi tự kiểm cho từng nhóm chủ đề nằm ở mục "Hướng dẫn
+tự làm và tự kiểm tra" bên dưới.
+
+## Thao tác mở file và chỉnh sửa
+
+Chỉ cần mở bốn tệp trong thư mục `Ngonday/` để viết code:
+
+| Tệp mở lên | Hàm cần viết | Vị trí trong tệp |
+|---|---|---|
+| `ch05_stack_queue_assignment.c` | `append_queue_node`, `team05` | Dòng 6 và dòng 45 |
+| `ch06_sorting_assignment.c` | `shift_element_right`, `team07` | Dòng 6 và dòng 14 |
+| `ch07_searching_assignment.c` | `narrow_search_range` | Dòng 6 |
+| `ch08_trees_assignment.c` | `traverse_inorder` | Dòng 6 |
+
+Quy trình cho từng hàm:
+
+1. Mở tệp, tìm tên hàm, đọc phần chú thích mô tả yêu cầu ngay trên hàm.
+2. Mở tệp `.h` cùng chương và `dsa.h` để xem kiểu dữ liệu liên quan. Chỉ đọc,
+   không sửa tệp `.h`.
+3. Đọc phiếu nhiệm vụ trong `Giang-work/documents/`, ví dụ `team05.pdf` và
+   `team07.pdf`, để nắm bốn tiêu chí chấm.
+4. Vẽ trạng thái trước và sau, ghi dự đoán kết quả trước khi viết mã.
+5. Viết code vào đúng thân hàm, thay phần `TODO` và dòng báo `CHUA LAM`. Giữ
+   nguyên tên hàm, tham số, kiểu trả về và các hàm khác trong tệp.
+6. Lưu tệp, mở PowerShell tại thư mục `Ngonday`, biên dịch và chạy:
+
+```powershell
+cd Ngonday
+gcc -std=c11 -Wall -Wextra -pedantic (Get-ChildItem *.c).Name -o ac2050.exe
+.\ac2050.exe common
+.\ac2050.exe team 05 normal
+.\ac2050.exe team 05 edge
+.\ac2050.exe team 07 normal
+.\ac2050.exe team 07 edge
+```
+
+7. Đối chiếu kết quả với dự đoán. Còn `CHUA LAM` ở đâu là hàm đó chưa viết
+   hoặc viết chưa đúng chỗ. Làm xong hàm nào kiểm tra ngay hàm đó.
+
+Thứ tự làm gợi ý: bốn hàm chung theo thứ tự chương 5, 6, 7, 8, rồi `team05`,
+cuối cùng `team07`.
+
+Tệp chỉ đọc, không sửa: `main.c`, `support.c`, `data_csv.c`, mọi tệp `.h`,
+mã hỗ trợ `ch05_stack_queue.c`, `ch07_searching.c`, `ch08_trees.c` và dữ liệu
+trong `Ngonday/data/`. Thư mục `Giang-work/` là bản gốc để đối chiếu, không
+làm bài trong đó.
 
 ## Hướng dẫn tự làm và tự kiểm tra
 
